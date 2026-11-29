@@ -17,10 +17,9 @@ Only Moastapha adds items about his career content. Never invent facts, numbers,
 - [x] "Last updated" line in the footer of the "me" panel, filled from the latest CHANGELOG date
 - [x] Accessibility pass: contrast of dim text, focus rings, alt text, aria labels on the player
 - [x] Back button closes the panel: on phones the back gesture (or browser Back) returns to the palm instead of leaving the site; deep links like /#awal still work
+- [x] Add a "the work" frond to the palm site using the same files as /keys/#work (images in /work/*.jpg, card text in keys/index.html, section "work"). Credit everything to Moastapha; note "full files on request".
 
 ## Waiting on Moastapha (do NOT do these without his input)
 - Verified results/numbers for AWAL, FG Sports, Prime Ticket case studies
 - His own Arabic writing samples to replace the placeholders
 - Custom domain
-
-- [ ] Add a "the work" frond to the palm site using the same files as /keys/#work (images in /work/*.jpg, card text in keys/index.html, section "work"). Credit everything to Moastapha; note "full files on request".
