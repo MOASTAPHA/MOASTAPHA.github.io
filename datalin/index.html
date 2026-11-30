@@ -85,14 +85,21 @@
   .tech b::before { content:''; width:7px; height:7px; background:var(--accent); transform:skewX(-20deg); flex:none; }
   #reach, #tech { align-items:center; }
   #tech .panel { max-width:640px; }
-  /* footer */
-  footer { position:relative; z-index:2; background:rgba(0,0,0,0.9); border-top:1px solid rgba(204,239,235,0.12); padding:48px clamp(20px,4.5vw,64px) 36px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:32px; font-size:14px; color:var(--mute); }
-  footer .flogo img { height:28px; }
-  footer p { margin:14px 0 0; line-height:1.6; max-width:320px; }
-  footer h4 { margin:0 0 12px; font-family:'JetBrains Mono', monospace; font-weight:400; font-size:11px; letter-spacing:0.18em; color:var(--accent); }
-  footer a { display:block; color:var(--mute); text-decoration:none; margin-bottom:8px; }
-  footer a:hover { color:var(--ink); }
-  footer .copy { grid-column:1 / -1; border-top:1px solid rgba(204,239,235,0.1); padding-top:20px; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.12em; color:#6f7f7c; }
+  /* footer: a closing scene, not a box */
+  footer { position:relative; z-index:2; min-height:86vh; display:flex; flex-direction:column; justify-content:flex-end; gap:56px; padding:0 clamp(20px,4.5vw,64px) 36px;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.92) 100%); color:var(--mute); font-size:14px; }
+  .fbig { font-family:'Space Grotesk', sans-serif; font-weight:500; letter-spacing:-0.045em; line-height:0.95; font-size:clamp(48px,8.4vw,150px); color:var(--ink); margin:0; }
+  .fbig em { font-style:normal; color:var(--accent); }
+  .fcta { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .fcta .mono { color:var(--mute); }
+  .frow { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; border-top:1px solid rgba(204,239,235,0.14); padding-top:22px; }
+  .frow nav { display:flex; gap:28px; }
+  .frow a { color:var(--mute); text-decoration:none; transition:color .3s; }
+  .frow a:hover { color:var(--ink); }
+  .frow .copy { font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:#6f7f7c; }
+  .flogo img { display:block; }
+  body.at-end .progress, body.at-end .scrollcue { opacity:0; }
+  .progress { transition:opacity .5s; }
   @media (max-width:760px) {
     .vignette { background: rgba(0,0,0,0.55); }
     nav { display:none; }
@@ -102,7 +109,8 @@
     .plabel b { font-size:13px; }
     .progress { display:none; }
     .tech { grid-template-columns:1fr 1fr; }
-    footer { grid-template-columns:1fr; }
+    .frow { flex-direction:column; align-items:flex-start; }
+    .frow nav { display:flex; }
     .plabel[data-stage="2"] { padding:10px; }
   }
 </style>
@@ -215,10 +223,13 @@
 </main>
 
 <footer>
-  <div><a class="flogo" href="#hero" aria-label="Datalin home"><img id="flogo" src="" alt="Datalin" style="height:34px;width:auto;display:block"></a><p>A technology company helping organizations put AI and advanced technologies to work.</p></div>
-  <div><h4>EXPLORE</h4><a href="#hero">Home</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#contact">Contact</a></div>
-  <div><h4>CONTACT</h4><a href="mailto:[EMAIL]">[EMAIL]</a><span>Riyadh, Saudi Arabia</span></div>
-  <div class="copy">© 2026 DATALIN · ROOTED IN SAUDI ARABIA. INSPIRED BY THE FUTURE.</div>
+  <p class="fbig">Rooted in Saudi Arabia.<br><em>Inspired by the future.</em></p>
+  <div class="fcta"><a class="mono" href="mailto:[EMAIL]" style="text-decoration:none">[EMAIL]</a><span class="mono">RIYADH, SAUDI ARABIA</span></div>
+  <div class="frow">
+    <a class="flogo" href="#hero" aria-label="Datalin home"><img id="flogo" src="" alt="Datalin" style="height:30px;width:auto"></a>
+    <nav aria-label="Footer"><a href="#hero">Home</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#contact">Contact</a></nav>
+    <span class="copy">© 2026 DATALIN</span>
+  </div>
 </footer>
 
 <div class="plabel" data-stage="2" data-k="0"><b>Artificial Intelligence</b><span>Turning data into faster, more accurate decisions.</span></div>
@@ -462,13 +473,13 @@
   const prog = document.querySelector('.progress');
   secs.forEach(() => prog.appendChild(document.createElement('span')));
   const dots = [...prog.children];
-  const navs = [...document.querySelectorAll('nav a')];
+  const navs = [...document.querySelectorAll('header nav a')];
   const navIdx = navs.map(a => secs.findIndex(s => '#' + s.id === a.getAttribute('href')));
   const labels = [...document.querySelectorAll('.plabel')];
   const labelPos = [[-5.4, -2.6, 0], [-1.8, -2.6, 0], [1.8, -2.6, 0], [5.4, -2.6, 0], [2.25, 2.75, 0], [5.9, 2.75, 0]];
   const cue = document.getElementById('cue');
   const fl = document.getElementById('flogo'), hl = document.querySelector('header .logo img'); if (fl && hl) fl.src = hl.src;
-  let stage = 0, target = 0, anchors = [];
+  let stage = 0, target = 0, anchors = [], endT = 0;
   function measure() {
     // scroll position at which each section is centred, and the visual stage it shows
     anchors = secs.map((s, i) => ({ y: i === 0 ? 0 : s.offsetTop + s.offsetHeight / 2 - innerHeight / 2, st: +s.dataset.stage }));
@@ -495,6 +506,9 @@
     let navOn = -1; navIdx.forEach((si, k) => { if (si <= cur) navOn = k; });
     navs.forEach((a, k) => a.classList.toggle('on', k === navOn));
     cue.style.opacity = scrollY > innerHeight * 0.2 ? 0 : 1;
+    const ft = document.querySelector('footer').getBoundingClientRect().top;
+    endT = Math.max(0, Math.min(1, 1 - ft / innerHeight));
+    document.body.classList.toggle('at-end', endT > 0.35);
   }
   addEventListener('resize', () => { measure(); onScroll(); });
   measure();
@@ -529,7 +543,7 @@
       const hot = sgi === 2 && +el.dataset.k === uniforms.uFocus.value;
       el.style.opacity = op * (sgi === 2 ? (hot ? 1 : 0.8) : 1);
     });
-    canvas.style.opacity = 1 - 0.6 * Math.max(0, 1 - Math.abs(stage - 3.5) * 2.2);
+    canvas.style.opacity = (1 - 0.6 * Math.max(0, 1 - Math.abs(stage - 3.5) * 2.2)) * (1 - 0.5 * endT);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
