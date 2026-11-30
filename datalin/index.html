@@ -216,8 +216,7 @@
       <p class="eyebrow">06 — Contact</p>
       <h2>Let’s build a <em>smarter future</em> together.</h2>
       <p class="lead">Tell us about your goals, and we’ll help you find the right technology to reach them.</p>
-      <a class="btn" href="mailto:[EMAIL]">Contact us</a>
-      <p class="mono">[EMAIL] · RIYADH, SAUDI ARABIA</p>
+      <p class="mono">RIYADH, SAUDI ARABIA</p>
     </div>
   </section>
 </main>
@@ -225,7 +224,7 @@
 <footer>
   <p class="fbig">Smarter decisions,<br><em>powered by AI.</em></p>
   <p class="eyebrow">Rooted in Saudi Arabia · Inspired by the future</p>
-  <div class="fcta"><a class="mono" href="mailto:[EMAIL]" style="text-decoration:none">[EMAIL]</a><span class="mono">RIYADH, SAUDI ARABIA</span></div>
+  <div class="fcta"><span class="mono">RIYADH, SAUDI ARABIA</span></div>
   <div class="frow">
     <a class="flogo" href="#hero" aria-label="Datalin home"><img id="flogo" src="" alt="Datalin" style="height:30px;width:auto"></a>
     <nav aria-label="Footer"><a href="#hero">Home</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#contact">Contact</a></nav>
@@ -304,7 +303,8 @@
   }
 
   // Stage 2 — four forms: sphere, torus, lattice cube, interlocked rings
-  const centers = [[-5.4, -0.9, 0], [-1.8, -0.9, 0], [1.8, -0.9, 0], [5.4, -0.9, 0]];
+  const portrait = innerWidth < innerHeight;
+  const centers = portrait ? [[-1.7, 1.5, 0], [1.7, 1.5, 0], [-1.7, -3.0, 0], [1.7, -3.0, 0]] : [[-5.4, -0.9, 0], [-1.8, -0.9, 0], [1.8, -0.9, 0], [5.4, -0.9, 0]];
   for (let i = 0; i < N; i++) {
     const k = i % 4, c = centers[k];
     let x, y, z;
@@ -387,13 +387,13 @@
 
   const uniforms = {
     uStage: { value: 0 }, uTime: { value: 0 }, uMouse: { value: new THREE.Vector3(99, 0, 99) },
-    uMouseOn: { value: 0 }, uSize: { value: mobile ? 2.6 : 3.0 }, uPR: { value: PR }, uFocus: { value: -1 }
+    uMouseOn: { value: 0 }, uSize: { value: mobile ? 2.6 : 3.0 }, uPR: { value: PR }, uFocus: { value: -1 }, uFocusC: { value: new THREE.Vector3(99, 99, 99) }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
       attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute vec3 p4; attribute vec3 c2; attribute vec4 aF;
-      uniform float uStage; uniform float uTime; uniform vec3 uMouse; uniform float uMouseOn; uniform float uSize; uniform float uPR; uniform float uFocus;
+      uniform float uStage; uniform float uTime; uniform vec3 uMouse; uniform float uMouseOn; uniform float uSize; uniform float uPR; uniform float uFocus; uniform vec3 uFocusC;
       varying vec3 vColor; varying float vAlpha;
       vec3 rotY(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(c*p.x+s*p.z, p.y, -s*p.x+c*p.z); }
       vec3 rotX(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(p.x, c*p.y-s*p.z, s*p.y+c*p.z); }
@@ -408,7 +408,7 @@
       float gold(int k, vec3 p){
         if(k==0){ float band = fract(uTime*0.05)*4.2-2.2; return smoothstep(0.06,0.0,abs(p.y-band)) * 0.9; }
         if(k==1){ return aF.x; }
-        if(k==2){ return (uFocus>=0.0 && abs(p2.x-c2.x)<9.0 && abs(c2.x-(-5.4+3.6*uFocus))<0.1) ? 1.0 : 0.0; }
+        if(k==2){ return (uFocus>=0.0 && distance(c2, uFocusC) < 0.1) ? 1.0 : 0.0; }
         if(k==3){ return aF.y*0.75; }
         return aF.z;
       }
@@ -477,7 +477,7 @@
   const navs = [...document.querySelectorAll('header nav a')];
   const navIdx = navs.map(a => secs.findIndex(s => '#' + s.id === a.getAttribute('href')));
   const labels = [...document.querySelectorAll('.plabel')];
-  const labelPos = [[-5.4, -2.6, 0], [-1.8, -2.6, 0], [1.8, -2.6, 0], [5.4, -2.6, 0], [2.25, 2.75, 0], [5.9, 2.75, 0]];
+  const labelPos = [...centers.map(c => [c[0], c[1] - 1.75, 0]), [2.25, 2.75, 0], [5.9, 2.75, 0]];
   const cue = document.getElementById('cue');
   const fl = document.getElementById('flogo'), hl = document.querySelector('header .logo img'); if (fl && hl) fl.src = hl.src;
   let stage = 0, target = 0, anchors = [], endT = 0;
@@ -535,6 +535,7 @@
 
     // focus highlight cycles through the four forms
     uniforms.uFocus.value = Math.abs(stage - 2) < 0.5 ? Math.floor(time / 2.2) % 4 : -1;
+    if (uniforms.uFocus.value >= 0) uniforms.uFocusC.value.set(...centers[uniforms.uFocus.value]); else uniforms.uFocusC.value.set(99, 99, 99);
     uniforms.uStage.value = stage; uniforms.uTime.value = time; uniforms.uMouseOn.value = mouseOn;
 
     labels.forEach((el, i) => {
