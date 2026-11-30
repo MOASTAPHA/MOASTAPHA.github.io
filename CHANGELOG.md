@@ -23,3 +23,4 @@
 - 2026-11-28 — Back closes the panel: the phone back gesture or browser Back now returns to the palm instead of leaving the site (one history step per visit, switching sections doesn't stack steps); shared links like /#awal still open straight to that section.
 - 2026-11-29 — "The work" frond: a new frond (upper left) opens the same 11 strategy, website and campaign files as /keys, with a page viewer (arrows, Esc, focus returns to the card); full files on request. Deep link /#work.
 - 2026-11-29 — /keys: Instagram links for AWAL, FG Sports, Prime Ticket, RIYD, Krt Akhdar and Pearls (next to the case-study titles, in the RIYD snapshot, and as a small "IG ↗" on their file cards).
+- 2026-11-30 — Search snippet: invisible schema.org "Person" data (name, role, Riyadh, Taif University, LinkedIn, Kitabh — all already on the site) so search engines can recognise the site as Moastapha's profile. No visual change.
