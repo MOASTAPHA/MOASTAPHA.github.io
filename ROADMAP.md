@@ -20,6 +20,8 @@ Only Moastapha adds items about his career content. Never invent facts, numbers,
 - [x] Add a "the work" frond to the palm site using the same files as /keys/#work (images in /work/*.jpg, card text in keys/index.html, section "work"). Credit everything to Moastapha; note "full files on request".
 - [x] Search snippet: schema.org Person data (JSON-LD) built only from facts already on the site — name, role, Riyadh, Taif University, LinkedIn and Kitabh — so Google can show a proper profile result
 
+- [x] Custom 404 page in the palm's world (grain, small swaying palm, way back home); mistyped section paths like /awal or /me/ jump straight to that frond
+
 ## Waiting on Moastapha (do NOT do these without his input)
 - Verified results/numbers for AWAL, FG Sports, Prime Ticket case studies
 - His own Arabic writing samples to replace the placeholders

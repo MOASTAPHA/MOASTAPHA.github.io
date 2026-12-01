@@ -24,3 +24,4 @@
 - 2026-11-29 — "The work" frond: a new frond (upper left) opens the same 11 strategy, website and campaign files as /keys, with a page viewer (arrows, Esc, focus returns to the card); full files on request. Deep link /#work.
 - 2026-11-29 — /keys: Instagram links for AWAL, FG Sports, Prime Ticket, RIYD, Krt Akhdar and Pearls (next to the case-study titles, in the RIYD snapshot, and as a small "IG ↗" on their file cards).
 - 2026-11-30 — Search snippet: invisible schema.org "Person" data (name, role, Riyadh, Taif University, LinkedIn, Kitabh — all already on the site) so search engines can recognise the site as Moastapha's profile. No visual change.
+- 2026-12-01 — Custom 404: a missing page now shows a small swaying palm on the night sky ("This frond hasn’t grown yet.") with a way back to the palm, instead of GitHub’s default page; typing a section as a path (/awal, /me, /work…) jumps straight to that frond.
