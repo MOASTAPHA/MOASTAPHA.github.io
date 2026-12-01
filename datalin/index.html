@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datalin — What if every decision were smarter?</title>
+<title>Datalin | What if every decision were smarter?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -77,12 +77,14 @@
   #statement .panel { max-width:1100px; align-items:center; }
   .big { font-family:'Space Grotesk', sans-serif; font-weight:500; letter-spacing:-0.04em; font-size:clamp(44px,7vw,112px); line-height:0.98; margin:0; text-shadow:0 0 40px #000; }
   .big em { font-style:normal; color:var(--accent); }
-  #reach { align-items:center; }
+  #reach, #direction { align-items:center; }
+  #direction .panel { max-width:560px; }
   /* footer: a closing scene, not a box */
   footer { position:relative; z-index:2; min-height:86vh; display:flex; flex-direction:column; justify-content:flex-end; gap:56px; padding:0 clamp(20px,4.5vw,64px) 36px;
     background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.92) 100%); color:var(--mute); font-size:14px; }
   .fbig { font-family:'Space Grotesk', sans-serif; font-weight:500; letter-spacing:-0.045em; line-height:0.95; font-size:clamp(48px,8.4vw,150px); color:var(--ink); margin:0; }
   .fbig em { font-style:normal; color:var(--accent); }
+  .ftag { font-family:'Space Grotesk', sans-serif; font-weight:500; letter-spacing:-0.02em; font-size:clamp(22px,2.6vw,40px); line-height:1.15; color:var(--mist); margin:26px 0 0; }
   .fcta { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
   .fcta .mono { color:var(--mute); }
   .frow { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; border-top:1px solid rgba(204,239,235,0.14); padding-top:22px; }
@@ -146,24 +148,23 @@
 
   <section id="about" data-stage="1">
     <div class="panel">
-      <p class="eyebrow">01 — About</p>
+      <p class="eyebrow">01 · About</p>
       <h2>Helping organizations <em>transform with technology.</em></h2>
       <p class="lead">We help organizations across every sector adopt AI and advanced technologies with confidence, combining a clear understanding of the markets we serve with strong local and global partnerships.</p>
-      <p class="lead"><b class="hl">Our vision:</b> to be a trusted partner in building a smarter future.</p>
       <div class="steps"><div><span>01</span>Understand your needs</div><div><span>02</span>Explore the right technologies</div><div><span>03</span>Build the right partnership</div></div>
     </div>
   </section>
 
   <section id="focus" data-stage="2">
     <div class="panel">
-      <p class="eyebrow">02 — Focus</p>
+      <p class="eyebrow">02 · Focus</p>
       <h2>Where we focus</h2>
     </div>
   </section>
 
   <section id="why" data-stage="3">
     <div class="panel">
-      <p class="eyebrow">03 — Why Datalin</p>
+      <p class="eyebrow">03 · Why Datalin</p>
       <h2>Technology that <em>understands your market.</em></h2>
       <div class="pillars">
         <div><b>Saudi Market Understanding</b>Deep knowledge of the Saudi market, and the experience to work beyond it.</div>
@@ -180,9 +181,18 @@
     </div>
   </section>
 
+  <section id="direction" data-stage="3.5">
+    <div class="panel">
+      <p class="eyebrow">04 · Our direction</p>
+      <h2>Building what <em>comes next.</em></h2>
+      <p class="lead">We are shaping a future where organizations in Saudi Arabia and beyond use AI to work smarter, serve better and grow with confidence.</p>
+      <p class="lead"><b class="hl">Our vision:</b> to be a trusted partner in building a smarter future.</p>
+    </div>
+  </section>
+
   <section id="reach" data-stage="4">
     <div class="panel">
-      <p class="eyebrow">04 — Global reach</p>
+      <p class="eyebrow">05 · Global reach</p>
       <h2>From Riyadh, <em>to the world.</em></h2>
       <p class="lead">Connecting organizations with the technologies and partners that move them forward, in Saudi Arabia and beyond.</p>
     </div>
@@ -190,7 +200,7 @@
 
   <section id="contact" data-stage="4">
     <div class="panel">
-      <p class="eyebrow">05 — Contact</p>
+      <p class="eyebrow">06 · Contact</p>
       <h2>Let’s build a <em>smarter future</em> together.</h2>
       <p class="lead">Tell us about your goals, and we’ll help you find the right technology to reach them.</p>
       <a class="btn" href="mailto:[EMAIL]">Contact us</a>
@@ -201,7 +211,7 @@
 
 <footer>
   <p class="fbig">Smarter decisions,<br><em>powered by AI.</em></p>
-  <p class="eyebrow">Rooted in Saudi Arabia. Inspired by the Future.</p>
+  <p class="ftag">Rooted in Saudi Arabia. Inspired by the Future.</p>
   <div class="fcta"><a class="mono" href="mailto:[EMAIL]" style="text-decoration:none">[EMAIL]</a><span class="mono">RIYADH, SAUDI ARABIA</span></div>
   <div class="frow">
     <a class="flogo" href="#hero" aria-label="Datalin home"><img id="flogo" src="" alt="Datalin" style="height:30px;width:auto"></a>
@@ -224,7 +234,7 @@
 (function () {
   if (!window.THREE) return;
   const mobile = Math.min(innerWidth, innerHeight) < 700;
-  const N = mobile ? 15000 : 34000;
+  const N = mobile ? 11000 : 24000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- deterministic random + noise ----------
@@ -399,13 +409,13 @@
         vec3 pa = st(a), pb = st(b);
         vec3 p = mix(pa, pb, tt);
         float mid = tt*(1.0-tt)*4.0;
-        p += vec3(sin(aF.w*40.0+uTime), cos(aF.w*31.0+uTime*0.8), sin(aF.w*23.0-uTime)) * mid * 0.45;
+        p += vec3(sin(aF.w*40.0+uTime), cos(aF.w*31.0+uTime*0.8), sin(aF.w*23.0-uTime)) * mid * 0.3;
         float g = mix(gold(a,pa), gold(b,pb), tt);
         float baseA = mix(alphaFor(a), alphaFor(b), tt);
         // cursor
         float d = distance(p.xz, uMouse.xz);
         float m = exp(-d*d*0.9) * uMouseOn * (1.0 - clamp(uStage,0.0,1.0)) ;
-        p.y += m*0.7;
+        p.y += m*0.45;
         float m2 = exp(-pow(distance(p.xy, uMouse.xy),2.0)*0.6) * uMouseOn * clamp(uStage-0.5,0.0,1.0);
         g = max(g, max(m, m2*0.8));
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
@@ -497,12 +507,12 @@
   let last = performance.now(), time = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!reduce) time += dt;
+    if (!reduce) time += dt * 0.7;
     stage += (target - stage) * Math.min(1, dt * 3.2);
     mouseOn += (mouseTarget - mouseOn) * Math.min(1, dt * 3);
 
     const a = Math.floor(stage), b = Math.min(4, a + 1), t = sm(stage - a);
-    camera.position.set(lerp(camPos[a][0], camPos[b][0], t) + par.x * 0.6, lerp(camPos[a][1], camPos[b][1], t) + par.y * 0.35, lerp(camPos[a][2], camPos[b][2], t));
+    camera.position.set(lerp(camPos[a][0], camPos[b][0], t) + par.x * 0.3, lerp(camPos[a][1], camPos[b][1], t) + par.y * 0.18, lerp(camPos[a][2], camPos[b][2], t));
     camera.lookAt(lerp(camLook[a][0], camLook[b][0], t), lerp(camLook[a][1], camLook[b][1], t), lerp(camLook[a][2], camLook[b][2], t));
     camera.updateMatrixWorld();
 
