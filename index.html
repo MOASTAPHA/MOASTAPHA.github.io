@@ -216,6 +216,10 @@ body.open #f, body.open #h { animation-play-state: paused; }
 .meteor::after { content: ""; position: absolute; right: -1px; top: -.6px; width: 2.4px; height: 2.4px; border-radius: 50%; background: #f2f1ec; box-shadow: 0 0 6px rgba(242,241,236,.8); }
 /* "the work" frond: file cards + a page viewer (same as /keys) */
 .panel .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.wwrap { display: flex; flex-direction: column; gap: 8px; }
+.wwrap .wcard { flex: 1; }
+.wlive { align-self: flex-start; font-size: 12px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 12px; }
+.wlive:hover { background: var(--accent); color: #fff; }
 .wcard { display: flex; flex-direction: column; text-align: left; background: rgba(255,255,255,.035); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; transition: border-color .25s, transform .25s; }
 .wcard:hover, .wcard:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
 .wcard img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid var(--hair); }
@@ -410,7 +414,7 @@ const S = {
 </div>
 <h3>Websites</h3><div class="wgrid">
 <button type="button" class="wcard" data-gallery="awal-site"><img src="work/ws19.jpg" alt="AWAL: Website structure & copy" loading="lazy" decoding="async" width="1280" height="720"><span class="wb">AWAL</span><span class="wt">Website structure & copy</span><span class="wp">23 pages · view 2 pages</span><span class="wd">Sitemap, motion language, homepage blocks, the About page text, the product-page structure and the three moments where the slogan is allowed to appear.</span><span class="ws">A site written as one voice — down to the order confirmation screen.</span></button>
-<button type="button" class="wcard" data-gallery="datalin"><img src="work/dt5.jpg" alt="Datalin: Website concept" loading="lazy" decoding="async" width="1280" height="720"><span class="wb">Datalin</span><span class="wt">Website concept</span><span class="wp">9 pages · view 2 pages</span><span class="wd">A client with no numbers and no projects to show. The concept turns that absence into the pitch: The world's best AI wasn't built for here. We make it fit.</span><span class="ws">Finding the one idea that makes a whole site hold together.</span></button>
+<div class="wwrap"><button type="button" class="wcard" data-gallery="datalin"><img src="work/dt5.jpg" alt="Datalin: Website concept" loading="lazy" decoding="async" width="1280" height="720"><span class="wb">Datalin</span><span class="wt">Website concept</span><span class="wp">9 pages · view 2 pages</span><span class="wd">An AI company with no case studies to show yet. The concept leads with one question, What if every decision were smarter?, and builds the whole site around it.</span><span class="ws">Finding the one idea that makes a whole site hold together.</span></button><a class="wlive" href="/datalin/" target="_blank" rel="noopener">Open the live website concept ↗</a></div>
 </div>
 <h3>Campaigns & creative</h3><div class="wgrid">
 <button type="button" class="wcard" data-gallery="ahli"><img src="work/al6.jpg" alt="Al-Ahli Saudi Club: World Children's Day pitch · Where It All Begins" loading="lazy" decoding="async" width="1280" height="720"><span class="wb">Al-Ahli Saudi Club</span><span class="wt">World Children's Day pitch · Where It All Begins</span><span class="wp">19 pages · view 3 pages</span><span class="wd">One creative umbrella, three routes — a legacy of love, an unexpected ride, future stars — with content ideas, visual direction and lines for each.</span><span class="ws">A campaign platform that can renew every year, not a one-day post.</span></button>
