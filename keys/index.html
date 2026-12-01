@@ -213,6 +213,25 @@ body.open .panel { opacity: 1; pointer-events: auto; transform: none; }
 .lb button { border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px; color: var(--ink); font-size: 13px; }
 .lb button:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 720px) { .panel .wgrid { grid-template-columns: 1fr; } }
+
+/* the score: his line written as a melody */
+.score { position: absolute; left: 32px; bottom: 78px; z-index: 4; padding: 0 6px 0 30px; cursor: pointer; transition: opacity .5s; }
+.score .staff { position: relative; height: 58px; display: flex; align-items: flex-start; gap: 7px; padding-top: 4px;
+  background: repeating-linear-gradient(to bottom, transparent 0 9px, rgba(246,243,234,.13) 9px 10px) 0 12px / 100% 50px no-repeat; }
+.score .clef { position: absolute; left: -26px; top: 4px; font-family: var(--display); font-size: 40px; line-height: 1; color: rgba(246,243,234,.35); }
+.score .nw { position: relative; font-family: var(--display); font-style: italic; font-size: 15px; color: rgba(246,243,234,.62); transform: translateY(var(--y)); transition: color .25s, transform .25s, text-shadow .25s; white-space: nowrap; }
+.score .nw::after { content: ""; position: absolute; left: 50%; top: 100%; width: 5px; height: 5px; margin: 3px 0 0 -2.5px; border-radius: 50%; background: currentColor; opacity: .55; }
+.score .nw:hover, .score .nw.lit { color: var(--accent); transform: translateY(calc(var(--y) - 4px)); text-shadow: 0 0 14px rgba(232,87,63,.45); }
+.score .bar { width: 1px; align-self: stretch; margin: 12px 2px 0; height: 41px; background: rgba(246,243,234,.25); }
+.score .cue { display: block; margin: 4px 0 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.score:hover .cue { color: var(--ink); }
+body.open .score { opacity: 0; pointer-events: none; }
+@media (max-width: 720px) {
+  .score { left: 30px; right: 10px; bottom: 64px; }
+  .score .staff { gap: 5px; flex-wrap: nowrap; }
+  .score .nw { font-size: 12px; }
+  .score .clef { font-size: 32px; left: -22px; }
+}
 </style>
 </head>
 <body>
@@ -226,6 +245,7 @@ body.open .panel { opacity: 1; pointer-events: auto; transform: none; }
   <div class="prompt" id="prompt">every key opens a room. press one.</div>
 </div>
 <div class="name"><h1>Moastapha <em>Al-Qaraani</em></h1><p>Content Manager &amp; Strategist · Riyadh</p><p class="tip">swipe the keys, tap one →</p></div>
+<div class="score" id="score" role="button" tabindex="0" aria-label="Maybe you'll know me better if you listen to what I like. Play That's Life by Frank Sinatra"><div class="staff" aria-hidden="true"><span class="clef">𝄞</span><span class="nw" style="--y:18px" data-i="0">maybe</span><span class="nw" style="--y:12px" data-i="1">you'll</span><span class="nw" style="--y:6px" data-i="2">know</span><span class="nw" style="--y:14px" data-i="3">me</span><span class="nw" style="--y:4px" data-i="4">better</span><span class="bar"></span><span class="nw" style="--y:10px" data-i="5">if</span><span class="nw" style="--y:22px" data-i="6">you</span><span class="nw" style="--y:14px" data-i="7">listen</span><span class="nw" style="--y:8px" data-i="8">to</span><span class="nw" style="--y:0px" data-i="9">what</span><span class="nw" style="--y:10px" data-i="10">I</span><span class="nw" style="--y:2px" data-i="11">like</span></div><span class="cue" aria-hidden="true">press the line, hear what I like</span></div>
 <div class="dock">
   <div class="pill" id="player">
     <button type="button" id="play" aria-label="Play That's Life by Frank Sinatra"><svg id="ico" width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1l9 5-9 5z" fill="currentColor"/></svg></button>
@@ -625,6 +645,18 @@ document.getElementById("lbclose").addEventListener("click", closeGal);
 lb.addEventListener("click", (e) => { if (e.target === lb) closeGal(); });
 document.addEventListener("click", (e) => { const g = e.target.closest("[data-gallery]"); if (g && GAL[g.dataset.gallery]) openGal(g.dataset.gallery); });
 document.addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "ArrowRight") stepGal(1); if (e.key === "ArrowLeft") stepGal(-1); if (e.key === "Escape") { e.stopImmediatePropagation(); closeGal(); } }, true);
+const score = document.getElementById("score"), sw = [...score.querySelectorAll(".nw")];
+const MELODY = [7, 9, 11, 12, 14, 12, 11, 9, 7, 4, 7];
+sw.forEach((w, i) => w.addEventListener("mouseenter", () => note(MELODY[i % MELODY.length] + 12, .14)));
+let scoreT = null, si = 0;
+function scoreRun(on) {
+  clearInterval(scoreT); sw.forEach((w) => w.classList.remove("lit"));
+  if (!on) return; si = 0;
+  scoreT = setInterval(() => { sw.forEach((w) => w.classList.remove("lit")); sw[si % sw.length].classList.add("lit"); si++; }, 520);
+}
+new MutationObserver(() => scoreRun(playerEl.classList.contains("on"))).observe(playerEl, { attributes: true, attributeFilter: ["class"] });
+score.addEventListener("click", () => playBtn.click());
+score.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playBtn.click(); } });
 </script>
 </body>
 </html>
