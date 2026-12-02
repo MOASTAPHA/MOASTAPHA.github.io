@@ -239,7 +239,15 @@ body.open #f, body.open #h { animation-play-state: paused; }
 .lb button { border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px; color: var(--ink); font-size: 13px; }
 .lb button:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 720px) { .panel .wgrid { grid-template-columns: 1fr; } }
+.nojs { position: absolute; left: 34px; top: 130px; max-width: 330px; z-index: 3; font-size: 13px; line-height: 1.6; color: var(--dim); }
+.nojs p { margin: 0 0 10px; }
+.nojs ul { list-style: none; margin: 0; padding: 0; }
+.nojs li { margin: 0 0 6px; }
+.nojs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.nojs a:hover, .nojs a:focus-visible { color: var(--accent); }
+@media (max-width: 720px) { .nojs { left: 20px; right: 20px; top: 150px; } }
 </style>
+<noscript><style>.hint, .note { display: none; }</style></noscript>
 </head>
 <body>
 <div class="frame">
@@ -257,6 +265,18 @@ body.open #f, body.open #h { animation-play-state: paused; }
     <h1>Moastapha <em>Al-Qaraani</em></h1>
     <p>Content manager &amp; strategist in Riyadh. Many brands, one root: a way of thinking and a team that delivers it.</p>
   </div>
+  <noscript>
+    <div class="nojs">
+      <p>The palm grows with JavaScript, which is off in this browser. Meanwhile, here is how to reach me:</p>
+      <ul>
+        <li><a href="mailto:moastapha-qaraani@outlook.com">moastapha-qaraani@outlook.com</a></li>
+        <li><a href="https://www.linkedin.com/in/moastapha-al-qaraani-96aa62248" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://wa.me/966575874319" rel="noopener">WhatsApp ↗</a></li>
+        <li><a href="/Moastapha-Al-Qaraani-CV.pdf" download>One-page CV (PDF) ↓</a></li>
+        <li><a href="https://kitabh.com/@mqaraani" rel="noopener">Arabic writing on Kitabh ↗</a></li>
+      </ul>
+    </div>
+  </noscript>
   <div class="hint">pick a frond ↗ &nbsp;·&nbsp; or a glowing flower</div>
   <div class="seed" id="seed" role="status" hidden></div>
   <div class="note">

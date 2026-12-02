@@ -21,6 +21,7 @@ Only Moastapha adds items about his career content. Never invent facts, numbers,
 - [x] Search snippet: schema.org Person data (JSON-LD) built only from facts already on the site — name, role, Riyadh, Taif University, LinkedIn and Kitabh — so Google can show a proper profile result
 
 - [x] Custom 404 page in the palm's world (grain, small swaying palm, way back home); mistyped section paths like /awal or /me/ jump straight to that frond
+- [x] No-JavaScript fallback: if scripts are off or blocked, show a short note with his existing contact links (email, LinkedIn, WhatsApp, CV, Kitabh) instead of an empty night sky
 
 ## Waiting on Moastapha (do NOT do these without his input)
 - Verified results/numbers for AWAL, FG Sports, Prime Ticket case studies
