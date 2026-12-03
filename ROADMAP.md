@@ -22,6 +22,7 @@ Only Moastapha adds items about his career content. Never invent facts, numbers,
 
 - [x] Custom 404 page in the palm's world (grain, small swaying palm, way back home); mistyped section paths like /awal or /me/ jump straight to that frond
 - [x] No-JavaScript fallback: if scripts are off or blocked, show a short note with his existing contact links (email, LinkedIn, WhatsApp, CV, Kitabh) instead of an empty night sky
+- [x] Section in the tab title: opening a frond names it in the browser tab and history ("AWAL · Moastapha Al-Qaraani"); closing restores the name
 
 ## Waiting on Moastapha (do NOT do these without his input)
 - Verified results/numbers for AWAL, FG Sports, Prime Ticket case studies
