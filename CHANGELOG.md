@@ -31,3 +31,4 @@
 - 2026-12-02 — No-JavaScript fallback: if scripts are blocked, the page now shows the name, intro and a short list of the existing contact links (email, LinkedIn, WhatsApp, CV, Kitabh) instead of an empty sky; nothing changes when JavaScript is on.
 
 - 2026-12-03 — Section in the tab title: opening a frond now names it in the browser tab, bookmarks and history (e.g. "AWAL · Moastapha Al-Qaraani"); back on the palm it returns to the plain name. Shared links like /#writing open with the right title too.
+- 2026-12-04 — Share a section: each panel now has a small "copy link" at the top (on phones it opens the share sheet as "share ↗"), so a single case study or section can be sent straight to someone as its own link (e.g. /#awal).
