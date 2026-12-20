@@ -46,6 +46,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .w.lit { background: linear-gradient(#ffffff, #fbf8f1); color: var(--accent); box-shadow: inset 0 -2px 0 #e9e1cf; }
 .b { position: absolute; top: 0; height: 60%; background: linear-gradient(#232a3c, #090c14); border-radius: 0 0 4px 4px; box-shadow: 0 3px 0 #000, inset 0 -4px 0 #1a2030; z-index: 4; transition: transform .08s, background .3s; }
 .b:hover { background: linear-gradient(#2c3550, #10141f); }
+.b .bt { position: absolute; left: 0; right: 0; bottom: 12px; top: 10px; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.b .bt span { writing-mode: vertical-rl; font-family: "IBM Plex Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif; font-size: 11.5px; line-height: 1; color: rgba(246,243,234,.34); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; transition: color .25s; direction: rtl; }
+.b:hover .bt span, .b:focus-visible .bt span, .b.lit .bt span { color: rgba(246,243,234,.92); }
+.b.glow { background: linear-gradient(#3b4560, #141a28); box-shadow: 0 3px 0 #000, 0 0 18px rgba(232,87,63,.35), inset 0 -4px 0 #1a2030; }
+.b.glow .bt span { color: var(--accent); }
+.ess-tag { position: fixed; left: 50%; top: calc(var(--keys-h) + 14px); transform: translate(-50%, 6px); z-index: 6; display: flex; gap: 10px; align-items: center; background: rgba(10,13,22,.98); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 16px; font-size: 12.5px; color: var(--ink); opacity: 0; transition: opacity .45s, transform .45s; pointer-events: none; white-space: nowrap; }
+.ess-tag.show { opacity: 1; transform: translate(-50%, 0); }
+.ess-tag .ar { font-size: 14px; color: var(--accent); }
+@media (max-width: 720px) { .b .bt span { font-size: 10.5px; } .b .bt { bottom: 9px; top: 8px; } .ess-tag { font-size: 11.5px; } }
 .b.down { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
 .b.lit { background: linear-gradient(#3a2622, #170d0b); }
 
@@ -542,6 +551,8 @@ function placeBlacks() {
     b.dataset.semi = semiOfWhite(i) + 1;
     const e = ESSAYS[essayIdx++ % ESSAYS.length]; b.dataset.essay = essayIdx - 1;
     b.setAttribute("aria-label", "Essay: " + e[0]);
+    const bt = document.createElement("span"); bt.className = "bt"; bt.setAttribute("aria-hidden", "true");
+    const btx = document.createElement("span"); btx.textContent = e[0]; bt.appendChild(btx); b.appendChild(bt);
     keysEl.appendChild(b); blacks.push(b);
   });
 }
@@ -722,8 +733,22 @@ score.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " 
       o.connect(hp); hp.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .08);
     } catch (e) {}
   }
+  function introduceEssays(delay) {
+    const tag = document.createElement("div"); tag.className = "ess-tag"; tag.setAttribute("role", "status");
+    tag.innerHTML = '↑ the black keys are my essays <span class="ar">مقالاتي</span>';
+    document.body.appendChild(tag);
+    setTimeout(() => {
+      tag.classList.add("show");
+      blacks.forEach((b, i) => setTimeout(() => {
+        b.classList.add("glow"); note(+b.dataset.semi + 12, .06);
+        setTimeout(() => b.classList.remove("glow"), 900);
+      }, reduce ? 0 : i * 90));
+      setTimeout(() => { tag.classList.remove("show"); setTimeout(() => tag.remove(), 500); }, 3400);
+    }, delay);
+  }
   function finish(withWave) {
     try { sessionStorage.setItem("countin", "1"); } catch (e) {}
+    introduceEssays(withWave ? 120 + whites.length * 32 + 450 : 500);
     ci.classList.add("gone");
     setTimeout(() => { ci.remove(); document.documentElement.classList.remove("intro"); }, 700);
     if (!withWave) return;
