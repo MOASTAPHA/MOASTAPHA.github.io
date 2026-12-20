@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-20 — Count-in now starts by itself (no tap); any tap or key jumps straight in.
 - 2026-12-20 — Keys: essay titles written on the black keys; after the count-in the black keys light up with a 'the black keys are my essays' tag.
 - 2026-12-20 — Keys: count-in intro (one, two, three, four with a metronome, then a chord sweeps every key). Once per visit, skippable, skipped on deep links.
 - 2026-12-01 — Keys: 'maybe you'll know me better if you listen to what I like' written as a melody on a staff; words light up with the song.
